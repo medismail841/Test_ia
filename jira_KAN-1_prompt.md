@@ -1,29 +1,59 @@
 # Implementation Task
 
 ## Objective
-Create a Python script that prints the string "bonjour" to the standard output.
+Create a minimal Python program that displays the string **“bnj”** on the screen, satisfying the Jira ticket KAN-1.
 
 ## Context
-The goal is to implement a basic Python functionality as specified in ticket KAN-1 to output a greeting message.
+The repository currently contains no implementation for this feature. The project uses `pytest` for testing and follows a conventional `src/` directory layout.
 
 ## Requirements
-- Use the Python programming language.
-- Implement a mechanism to print exactly "bonjour".
+- A Python module that prints the text “bnj” to standard output.
+- A test that verifies the output.
+- No additional functionality or dependencies.
 
 ## Implementation
-1. Inspect the project structure to determine the appropriate location for the script.
-2. Create a new Python file (e.g., `main.py` or `bonjour.py`).
-3. Implement the `print("bonjour")` statement within the file.
-4. Ensure the code follows Python idiomatic standards.
+1. **Create the module**  
+   Add a new file `src/print_bnj.py` with the following content:
+   ```python
+   def display_bnj() -> None:
+       """Prints the string 'bnj' to stdout."""
+       print("bnj")
+
+   if __name__ == "__main__":
+       display_bnj()
+   ```
+
+2. **Add a test**  
+   Create a test file `tests/test_print_bnj.py`:
+   ```python
+   import io
+   import sys
+   from contextlib import redirect_stdout
+
+   from src.print_bnj import display_bnj
+
+   def test_display_bnj_outputs_bnj():
+       buf = io.StringIO()
+       with redirect_stdout(buf):
+           display_bnj()
+       output = buf.getvalue().strip()
+       assert output == "bnj"
+   ```
+
+3. **Ensure test discovery**  
+   If the project uses a `tests/` directory, no further changes are needed. If tests are located elsewhere, adjust the path accordingly.
+
+4. **Run tests**  
+   Execute `pytest` to confirm that the new test passes.
 
 ## Acceptance Criteria
-- [ ] The implementation is written in Python.
-- [ ] Executing the script outputs exactly "bonjour" to the console.
+- Running `python src/print_bnj.py` prints `bnj` to the console.
+- `pytest` reports the new test as passing.
+- No other parts of the project are affected.
 
 ## Validation
-1. Run the created Python script using the command: `python <filename>.py`.
-2. Verify that the output in the terminal is exactly `bonjour`.
+- Verify console output manually: `python src/print_bnj.py` → should display `bnj`.
+- Run `pytest` and check that `test_display_bnj_outputs_bnj` passes.
 
 ## Final Report
-- List the files created or modified.
-- Confirm that the output matches the acceptance criteria.
+Implemented a simple Python module `src/print_bnj.py` that prints “bnj” and added a corresponding `pytest` test to validate the output. No other files were modified.
